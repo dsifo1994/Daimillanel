@@ -368,7 +368,9 @@ footer{background:#1c1c1c;color:rgba(255,255,255,0.7);text-align:center;padding:
 </div>
 
 <script>
-const CDN = "https://cdn.v2.tiendanegocio.com/gallery/25127/";
+const CDN_ORIGIN = "https://cdn.v2.tiendanegocio.com/gallery/25127/";
+function imgUrl(filename){ return "https://wsrv.nl/?url=" + CDN_ORIGIN + filename; }
+
 
 const PRODUCTS = {
   novedades: [
@@ -439,7 +441,7 @@ function renderGrid(containerId, products){
   el.innerHTML = products.map(p => `
     <div class="product-card">
       <div class="product-img-wrap">
-        <img src="${CDN}${p.img}" alt="${p.name}" loading="lazy"
+        <img src="${imgUrl(p.img)}" alt="${p.name}" loading="lazy"
           onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'200\' height=\'200\'><rect width=\'200\' height=\'200\' fill=\'%23fdf0f5\'/>\<text x=\'50%\' y=\'50%\' font-size=\'40\' text-anchor=\'middle\' dominant-baseline=\'middle\'>🌸</text></svg>'">
         <span class="product-badge">${p.cat}</span>
       </div>
@@ -449,7 +451,7 @@ function renderGrid(containerId, products){
           <div class="product-price">${fmt(p.price)}</div>
           <div class="product-price-transfer">Transferencia: <strong>${fmt(Math.round(p.price*0.9))}</strong> (10% OFF)</div>
         </div>
-        <button class="btn-add" id="btn-${p.id}" onclick="addToCart('${p.id}','${p.name}',{price:${p.price},img:'${CDN}${p.img}'})">+ Agregar al pedido</button>
+        <button class="btn-add" id="btn-${p.id}" onclick="addToCart('${p.id}','${p.name}',{price:${p.price},img:'${imgUrl(p.img)}'})">&plus; Agregar al pedido</button>
       </div>
     </div>`).join("");
 }
